@@ -6,13 +6,11 @@
 // ── 1. DOM refs ──
 
 const list = document.getElementById('tabList');
-const ledOverlay = document.getElementById('ledOverlay');
 const ledThumb = document.getElementById('ledThumb');
-const ledMacro = document.getElementById('ledMacro');
 
 // ── 2. State ──
 
-let settings = { enableOverlay: true, showThumbnailsInList: true, showSidePreview: true };
+let settings = { showThumbnailsInList: true };
 let tabs = [];
 let sel = 0;
 
@@ -126,28 +124,24 @@ async function closeOne(id) {
 
 // ── 7. Settings ──
 
-function applyLEDs() {
-  ledOverlay.classList.toggle('on', settings.enableOverlay);
+function applyLED() {
   ledThumb.classList.toggle('on', settings.showThumbnailsInList);
-  ledMacro.classList.toggle('on', settings.showSidePreview);
 }
 
 function saveSettings() {
   chrome.storage.local.set({ vts_settings: settings });
 }
 
-function toggleSetting(key) {
-  settings[key] = !settings[key];
-  applyLEDs();
+function toggleThumbnails() {
+  settings.showThumbnailsInList = !settings.showThumbnailsInList;
+  applyLED();
   saveSettings();
-  if (key !== 'enableOverlay') render();
+  render();
 }
 
 // ── 8. Events ──
 
-ledOverlay.addEventListener('click', () => toggleSetting('enableOverlay'));
-ledThumb.addEventListener('click', () => toggleSetting('showThumbnailsInList'));
-ledMacro.addEventListener('click', () => toggleSetting('showSidePreview'));
+ledThumb.addEventListener('click', toggleThumbnails);
 
 list.addEventListener('click', e => {
   const closeBtn = e.target.closest('.close-btn');
@@ -158,10 +152,8 @@ list.addEventListener('click', e => {
   switchTo(tabs[idx].id);
 });
 
-const KEY_SETTING = { '1': 'enableOverlay', '2': 'showThumbnailsInList', '3': 'showSidePreview' };
-
 document.addEventListener('keydown', e => {
-  if (KEY_SETTING[e.key]) { toggleSetting(KEY_SETTING[e.key]); return; }
+  if (e.key === '1') { toggleThumbnails(); return; }
 
   if (!tabs.length) {
     if (e.key === 'Escape') window.close();
@@ -186,10 +178,8 @@ document.addEventListener('keydown', e => {
     api.getTabs().catch(() => [])
   ]);
   const s = stored.vts_settings || {};
-  settings.enableOverlay = s.enableOverlay ?? true;
   settings.showThumbnailsInList = s.showThumbnailsInList ?? true;
-  settings.showSidePreview = s.showSidePreview ?? true;
-  applyLEDs();
+  applyLED();
 
   tabs = fetchedTabs;
   sel = Math.max(0, tabs.findIndex(t => t.active));

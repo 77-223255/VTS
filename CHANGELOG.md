@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.5 (2026-07-26)
+
+- **Removed overlay**: eliminated the redundant Alt+Q overlay system (`content-script.js`, `overlay.css`, related commands in `manifest.json` and `background.js`)
+- **Simplified popup**: removed overlay toggle and side preview toggle LEDs; kept only the thumbnail toggle
+- **Redesigned LED**: replaced the round blue dot with a cyan-teal strip fluorescent lamp
+- **Scroll padding**: added `scroll-padding: 20px 0` to tab list for breathing room when navigating
+- **Brighter glow**: increased alpha values of selection/hover/active glow effects for better visibility
+- **Streamlined permissions**: removed `"scripting"` (no longer needed without overlay injection)
+
 ## v1.4.1 (2026-07-16)
 
 - **Key remap in popup**: swapped `w` (down) and `e` (confirm) — now `e` moves down and `w` confirms selection ([popup.js](./popup.js))

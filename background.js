@@ -161,27 +161,7 @@ chrome.tabs.onUpdated.addListener(async (id, { status }, t) => {
 
 chrome.tabs.onRemoved.addListener(id => cache.del(id));
 
-// ── 6. Commands ──
-
-chrome.commands.onCommand.addListener(async cmd => {
-  if (cmd !== 'open-overlay' && cmd !== 'navigate-up') return;
-
-  const { vts_settings: s = {} } = await chrome.storage.local.get('vts_settings');
-  if (s.enableOverlay === false) return;
-
-  chrome.tabs.query({ active: true, currentWindow: true }, ([t]) => {
-    if (!t?.id || !isAllowed(t.url)) return;
-    const action = cmd === 'navigate-up' ? 'navigateUp' : 'trigger';
-    chrome.tabs.sendMessage(t.id, { action }, () => {
-      if (chrome.runtime.lastError) {
-        chrome.scripting.executeScript({ target: { tabId: t.id }, files: ['content-script.js'] })
-          .then(() => setTimeout(() => chrome.tabs.sendMessage(t.id, { action }), 100));
-      }
-    });
-  });
-});
-
-// ── 7. Message dispatch ──
+// ── 6. Message dispatch ──
 
 chrome.runtime.onMessage.addListener((msg, sender, send) => {
   const h = router[msg.action];
@@ -189,6 +169,6 @@ chrome.runtime.onMessage.addListener((msg, sender, send) => {
   return true;
 });
 
-// ── 8. Init ──
+// ── 7. Init ──
 
 cache.load();

@@ -4,7 +4,7 @@
     "description": "Extension name"
   },
   "extDescription": {
-    "message": "Alt+Q overlay or Alt+W popup — vertical tab switcher with thumbnails, side preview, and LED indicator controls",
+    "message": "Alt+W popup — vertical tab switcher with thumbnail previews and LED indicator control",
     "description": "Extension description"
   }
 }
