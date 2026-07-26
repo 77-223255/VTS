@@ -12,18 +12,22 @@
 
 ---
 
+<p align="center">
+  <img src="README_IMAGE/VTS_long.PNG" alt="VTS Screenshot">
+</p>
+
 ## Features
 
 - **Popup tab switcher** — press `Alt+W` to browse and switch tabs instantly
 - **Thumbnail preview** — each tab shows a live screenshot thumbnail
-- **Single LED strip** — toggle thumbnails on/off with a cyan-teal indicator
-- **Dark / Light mode** — automatically adapts to your system theme
-- **Keyboard-first navigation** — navigate, switch, and close tabs without touching your mouse
+- **Single LED strip** — toggle thumbnails with a cyan-teal indicator
+- **Dark / Light mode** — auto-adapts to system theme
+- **Keyboard-first** — navigate, switch, close tabs without a mouse
 
 ## Installation
 
-1. Download or clone this repository
-2. Open `edge://extensions/` (or `chrome://extensions/`) in your browser
+1. Download or clone this repo
+2. Open `edge://extensions/` (or `chrome://extensions/`)
 3. Enable **Developer mode** (top right)
 4. Click **Load unpacked** → select the `VTS` folder
 
@@ -35,26 +39,26 @@ Press `Alt+W` to open the popup.
 | --- | ------ |
 | `q` / `↑` | Navigate up |
 | `e` / `↓` | Navigate down |
-| `w` / `Enter` | Switch to selected tab |
-| `Delete` / `Backspace` | Close selected tab |
-| `1` | Toggle thumbnail previews |
+| `w` / `Enter` | Switch to tab |
+| `Delete` / `Backspace` | Close tab |
+| `1` | Toggle thumbnails |
 | `Esc` | Close popup |
-| Click item / `×` | Switch / close tab |
+| Click / `×` | Switch / close tab |
 
 ## Settings
 
-Click the extension icon or press `Alt+W` to open the popup. A single cyan-teal strip LED toggles thumbnail previews in the tab list.
+Open the popup (`Alt+W`). The cyan-teal strip LED toggles thumbnails.
 
 ## FAQ
 
 **Q: Why are some tabs missing thumbnails?**  
-A: Browsers restrict screenshots on internal pages (chrome://, edge://, etc.).
+A: Browsers restrict screenshots on internal pages.
 
 **Q: Can I change the shortcuts?**  
-A: Yes, go to `edge://extensions/shortcuts`.
+A: Yes, at `edge://extensions/shortcuts`.
 
 **Q: Does it work in incognito mode?**  
-A: Yes, enable "Allow in incognito" in extension details.
+A: Yes, enable "Allow in incognito".
 
 [Changelog](./CHANGELOG.md)
 
