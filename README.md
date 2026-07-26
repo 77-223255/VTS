@@ -12,52 +12,23 @@
 
 ---
 
-## Features
+VTS is a vertical tab switcher designed to improve browser tab switching. In full-screen or multi-tab scenarios, traditional switching methods are often unintuitive and inefficient. VTS solves this with a clean popup interface — just press `Alt+W`.
 
-- **Popup tab switcher** — press `Alt+W` to browse and switch tabs instantly
-- **Thumbnail preview** — each tab shows a live screenshot thumbnail
-- **Single LED strip** — toggle thumbnails on/off with a cyan-teal indicator
+### Features
+
+- **Live thumbnail previews** for every tab
+- **Popup mode** (`Alt+W`) — works on any page
+- **Keyboard-first navigation** — navigate, switch, close tabs without touching your mouse
+  - `q` / `↑` up · `e` / `↓` down · `w` / `Enter` switch
+  - `Delete` / `Backspace` close · `Esc` exit · `1` toggle previews
+- **Single LED strip** — cyan-teal indicator toggles thumbnail previews on/off
 - **Dark / Light mode** — automatically adapts to your system theme
-- **Keyboard-first navigation** — navigate, switch, and close tabs without touching your mouse
 
-## Installation
+### Installation
 
 1. Download or clone this repository
 2. Open `edge://extensions/` (or `chrome://extensions/`) in your browser
 3. Enable **Developer mode** (top right)
 4. Click **Load unpacked** → select the `VTS` folder
 
-## Usage
-
-Press `Alt+W` to open the popup.
-
-| Key | Action |
-| --- | ------ |
-| `q` / `↑` | Navigate up |
-| `e` / `↓` | Navigate down |
-| `w` / `Enter` | Switch to selected tab |
-| `Delete` / `Backspace` | Close selected tab |
-| `1` | Toggle thumbnail previews |
-| `Esc` | Close popup |
-| Click item / `×` | Switch / close tab |
-
-## Settings
-
-Click the extension icon or press `Alt+W` to open the popup. A single cyan-teal strip LED toggles thumbnail previews in the tab list.
-
-## FAQ
-
-**Q: Why are some tabs missing thumbnails?**  
-A: Browsers restrict screenshots on internal pages (chrome://, edge://, etc.).
-
-**Q: Can I change the shortcuts?**  
-A: Yes, go to `edge://extensions/shortcuts`.
-
-**Q: Does it work in incognito mode?**  
-A: Yes, enable "Allow in incognito" in extension details.
-
-[Changelog](./CHANGELOG.md)
-
-## License
-
-MIT License — see [LICENSE](./LICENSE).
+[Changelog](./CHANGELOG.md) · [License](./LICENSE)
